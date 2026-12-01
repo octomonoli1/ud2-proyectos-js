@@ -110,31 +110,13 @@ function delete_coche(coches){
 }
 
 function ordenar(criterio, coches){
-    switch(criterio){
-        case "marca":
-            console.log("ENTRA");
-            coches.sort((c1, c2) => c1.marca.localeCompare(c2.marca));
-            break;
-        case "modelo":
-            coches.sort((c1, c2) => c1.modelo.localeCompare(c2.modelo));
-            break;
-        case "cilindrada":
-            coches.sort((c1, c2) => c1.cilindrada - c2.cilindrada);
-            break;
-        case "potencia":
-            coches.sort((c1, c2) => c1.potencia - c2.potencia);
-            break;
-        case "matricula":
-            coches.sort((c1, c2) => c1.matricula.localeCompare(c2.matricula));
-            break;
-        case "precio":
-            coches.sort((c1, c2) => c1.precio - c2.precio);
-            break;
-        default:
-            console.error("Criterio no valido");
-            break;
-    }
+    
+    coches.sort((c1, c2)=>c1[criterio] - c2[criterio]);
+    criterios.set(criterio, !criterios.get(criterio));
 
+    coches * criterios.get(criterio);
+    criterios.set(criterio, criterios.get(criterio)*-1);
     imprimir_tabla(coches);
+
 
 }
