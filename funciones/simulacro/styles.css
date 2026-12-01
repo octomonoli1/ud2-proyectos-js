@@ -194,3 +194,11 @@ h1 {
     font-style: italic;
     background-color: #f8fafc;
 }
+
+th {
+  cursor: pointer;
+}
+
+th:hover{
+    text-decoration: underline;
+}

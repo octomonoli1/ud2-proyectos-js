@@ -71,3 +71,70 @@ function coche_barato(coches){
     mas_barato.push(coches.slice().sort((c1, c2) => c1.precio - c2.precio)[0]);
     imprimir_tabla(mas_barato);
 }
+
+function limpiar_filtro(){
+    imprimir_tabla(coches);
+    let inputBusqueda = document.getElementById("input-busqueda");
+    inputBusqueda.value = "";
+    let msgPrecioMedio = document.getElementById("msg-precio-medio");
+    msgPrecioMedio.textContent ="";
+}
+
+function precio_medio(coches){
+    let totalPrecios = coches.map(coche => coche.precio).reduce((precio,acum)=>acum+precio);
+    let mensaje = `El precio medio de los coches es ${totalPrecios/coches.length}`;
+    let msgPrecioMedio = document.getElementById("msg-precio-medio");
+    msgPrecioMedio.textContent = mensaje;
+}
+
+function add_coche(coches){
+    let marca = window.prompt("Introduce la marca: ");
+    let modelo = window.prompt("Introduce el modelo: ");
+    let color = window.prompt("Introduce el color: ");
+    let cilindrada = parseInt(window.prompt("Introduce la cilindrada: "));
+    let potencia = parseInt(window.prompt("Introduce la potencia: "));
+    let matricula = window.prompt("Introduce la matricula: ");
+    let precio = parseFloat(window.prompt("Introduce el precio"));
+
+    let cocheNuevo = new Coche(marca, modelo, color, cilindrada, potencia, matricula, precio);
+    coches.push(cocheNuevo);
+    imprimir_tabla(coches);
+
+}
+
+function delete_coche(coches){
+    let matricula = window.prompt("Introduce la matricula: ");
+    let posEliminar = coches.findIndex(coche => coche.matricula == matricula);
+    coches.splice(posEliminar, 1);
+    imprimir_tabla(coches);
+}
+
+function ordenar(criterio, coches){
+    switch(criterio){
+        case "marca":
+            console.log("ENTRA");
+            coches.sort((c1, c2) => c1.marca.localeCompare(c2.marca));
+            break;
+        case "modelo":
+            coches.sort((c1, c2) => c1.modelo.localeCompare(c2.modelo));
+            break;
+        case "cilindrada":
+            coches.sort((c1, c2) => c1.cilindrada - c2.cilindrada);
+            break;
+        case "potencia":
+            coches.sort((c1, c2) => c1.potencia - c2.potencia);
+            break;
+        case "matricula":
+            coches.sort((c1, c2) => c1.matricula.localeCompare(c2.matricula));
+            break;
+        case "precio":
+            coches.sort((c1, c2) => c1.precio - c2.precio);
+            break;
+        default:
+            console.error("Criterio no valido");
+            break;
+    }
+
+    imprimir_tabla(coches);
+
+}

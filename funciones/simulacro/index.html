@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Concesionario de coches</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="lib.js" defer></script>
     <script src="coche.js" defer></script>
+    <script src="lib.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -23,26 +23,27 @@
         <div class="acciones">
             <button onclick="coche_caro(coches)" id="btn-mayor">Coche más caro</button>
             <button onclick="coche_barato(coches)" id="btn-menor">Coche más barato</button>
-            <button id="btn-total">Precio medio</button>
+            <button onclick="precio_medio(coches)" id="btn-total">Precio medio</button>
         </div>
 
         <div class="acciones">
-            <button id="btn-anadir" class="btn-principal">+ Añadir coche</button>
-            <button id="btn-eliminar" class="btn-peligro">Eliminar coche</button>
-            <button onclick="imprimir_tabla(coches)" id="btn-mostrar-todos" class="btn-secundario">Limpiar filtros</button>
+            <button onclick="add_coche(coches)" id="btn-anadir" class="btn-principal">+ Añadir coche</button>
+            <button onclick="delete_coche(coches)" id="btn-eliminar" class="btn-peligro">Eliminar coche</button>
+            <button onclick="limpiar_filtro()" id="btn-mostrar-todos" class="btn-secundario">Limpiar filtros</button>
         </div>
+        <span id="msg-precio-medio"></span>
     </section>
 
     <table id="tabla-coches">
         <thead>
             <tr>
-                <th>Marca</th>
-                <th>Modelo</th>
+                <th onclick="ordenar('marca', coches)">Marca</th>
+                <th onclick="ordenar('modelo', coches)">Modelo</th>
                 <th>Color</th>
-                <th>Cilindrada</th>
-                <th>Potencia (CV)</th>
-                <th>Matricula</th>
-                <th>Precio (€)</th>
+                <th onclick="ordenar('cilindrada', coches)">Cilindrada</th>
+                <th onclick="ordenar('potencia', coches)">Potencia (CV)</th>
+                <th onclick="ordenar('matricula', coches)">Matricula</th>
+                <th onclick="ordenar('precio', coches)">Precio (€)</th>
             </tr>
         </thead>
         <tbody id="cuerpo-tabla-coches">
